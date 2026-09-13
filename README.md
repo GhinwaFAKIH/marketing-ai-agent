@@ -34,12 +34,6 @@ OPENAI_API_KEY=your_api_key_here
 4. Run the project
 python main.py
 
-🎯 Goal
 
-The goal of Marketing AI Agent is to use AI to make marketing tasks faster, easier, and more efficient.
-
-👩‍💻 Author
-
-Ghinwa FAKIH
 
 GitHub
