@@ -1,4 +1,4 @@
-🤖 Marketing AI Agent
+🤖 **Marketing AI Agent**
 
 An AI-powered assistant that helps marketers create content, generate campaign ideas, and automate marketing tasks.
 
