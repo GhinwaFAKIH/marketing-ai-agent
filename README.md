@@ -1,37 +1,125 @@
-🤖 **Marketing AI Agent**
+# Marketing AI Agent
 
-An AI-powered assistant that helps marketers create content, generate campaign ideas, and automate marketing tasks.
+**From a brand website to a complete, actionable marketing campaign.**
 
-✨ Features<br>
-📝 Generate marketing content<br>
-💡 Create campaign ideas<br>
-📱 Generate social media posts<br>
-📧 Create marketing emails<br>
-🎯 Tailor content to target audiences<br>
-⚡ Automate repetitive marketing tasks<br>
-🛠️ Technologies<br>
-🐍 Pythonv
-🤖 AI / LLM APIs<br>
-🧠 Prompt Engineering<br>
-🔧 Git & GitHub<br>
-🚀 Installation<br>
-1. Clone the repository<br>
-git clone https://github.com/GhinwaFAKIH/marketing-ai-agent.git<br>
-cd marketing-ai-agent<br>
+An AI-powered marketing assistant that transforms public website content into a coordinated digital marketing plan using **LangGraph**, **Google Gemini**, and **Streamlit**. Built as a portfolio project to demonstrate stateful LLM orchestration, website-grounded generation, prompt engineering, and an interactive AI application.
 
-2. Install dependencies<br>
-pip install -r requirements.txt<br>
+## What it does
 
-3. Configure your API key
-<br>
-Create a .env file:<br>
+Enter a brand website URL and generate seven connected marketing deliverables:
 
-OPENAI_API_KEY=your_api_key_here<br>
+| Stage | Output |
+| --- | --- |
+| Brand analysis | Brand profile, offerings, positioning, audience and marketing opportunities |
+| Strategy | Objectives, content pillars, engagement and conversion strategies, three campaign ideas |
+| Social content | Five Reel ideas, five post ideas and five Story ideas with hooks, scripts or captions, and CTAs |
+| Advertising | Three proposed ad campaigns with objectives, audiences, copy, headlines and visual concepts |
+| Creative direction | Eight detailed image-generation prompts for branded social content |
+| Editorial calendar | Seven-day Instagram content plan with daily goals, hooks and calls to action |
+| Campaign blueprint | Consolidated campaign name, message, execution plan and suggested KPIs |
 
+## Architecture
 
-⚠️ Never share or commit your real API key.<br>
+```mermaid
+flowchart TD
+    UI["Streamlit: website URL"] --> A["1. Website analysis"]
+    A --> B["2. Marketing strategy"]
+    B --> C["3. Social content"]
+    C --> D["4. Advertising campaigns"]
+    D --> E["5. Visual prompts"]
+    E --> F["6. Editorial calendar"]
+    F --> G["7. Final campaign blueprint"]
+    G --> OUT["Streamlit: seven results tabs"]
+```
 
-4. Run the project<br>
-python main.py
+The application uses a compiled, sequential LangGraph `StateGraph`. Each node reads the campaign state and returns a new field; the final node synthesizes the intermediate outputs. The typed state preserves the website URL, brand information, strategy, content, ads, visuals, calendar and final campaign.
 
+### Website grounding and responsible generation
 
+- Requests retrieves the submitted webpage; BeautifulSoup removes scripts, styles, noscript elements and SVGs before extracting text.
+- The first LLM call analyzes up to 15,000 characters of extracted website text.
+- Prompts instruct Gemini to distinguish website-supported facts from marketing interpretations and proposed offers.
+- Later stages reuse the brand profile and relevant intermediate outputs rather than generating disconnected suggestions.
+- The final blueprint distinguishes proposed KPIs from verified brand performance.
+
+These are prompt-level safeguards, not an independent factual verification system. Outputs should be reviewed before publication or advertising.
+
+## Technology stack
+
+| Technology | Role |
+| --- | --- |
+| Python | Application logic and data processing |
+| LangGraph | Seven-stage workflow and shared state |
+| LangChain Google GenAI | Gemini model integration |
+| Gemini | Brand analysis, planning and creative text generation |
+| Requests + BeautifulSoup | Website retrieval and HTML extraction |
+| Streamlit | Interactive web interface with seven output tabs |
+| python-dotenv | Local environment configuration |
+
+## Run locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/GhinwaFAKIH/marketing-ai-agent.git
+cd marketing-ai-agent
+python -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows, use `.venv\\Scripts\\activate` instead.
+
+### 2. Install the application dependencies
+
+```bash
+python -m pip install streamlit langgraph langchain-google-genai requests beautifulsoup4 python-dotenv
+```
+
+The existing `requirements.txt` is an environment snapshot containing machine-specific Conda paths. The minimal installation above avoids those paths.
+
+### 3. Configure Gemini
+
+Create a local `.env` file in the project directory:
+
+```dotenv
+GOOGLE_API_KEY=your_google_api_key_here
+```
+
+Never commit your real API key. The current source configures `gemini-3.6-flash` in `agent.py`; if that model is unavailable to your account, choose a supported Gemini model there.
+
+### 4. Launch the application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL printed by Streamlit, enter a public brand website URL, and select **Generate Marketing Campaign**. Review the seven result tabs.
+
+## Project structure
+
+```text
+marketing-ai-agent/
+├── app.py             # Streamlit interface and results tabs
+├── agent.py           # Typed state, Gemini prompts and LangGraph workflow
+├── requirements.txt   # Original environment snapshot
+├── .gitignore         # Excludes local secrets and virtual environments
+└── README.md
+```
+
+## Example use case
+
+A small e-commerce brand can submit its public homepage to obtain a draft audience profile, Instagram campaign concepts, proposed advertising copy, visual prompts and a one-week editorial calendar. The marketing team can then validate claims, refine the proposals and decide what to publish.
+
+## Scope and next steps
+
+- This is a local portfolio prototype, not an autonomous publishing or ad-buying service.
+- The current workflow is sequential and generates text, including visual prompts; it does not generate image files, publish posts, purchase ads or measure campaign performance.
+- Website extraction may be incomplete for JavaScript-heavy or inaccessible pages.
+- API availability, latency and usage charges depend on the configured model and account.
+- Before public deployment, add URL validation and network-access controls, error handling, automated tests, and stronger validation of generated claims.
+
+## Author
+
+**Ginwa Fakih, PhD in Computer Science** — AI agents, generative AI, knowledge graphs and semantic technologies.
+
+[GitHub profile](https://github.com/GhinwaFAKIH)
