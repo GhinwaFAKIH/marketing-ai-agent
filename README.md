@@ -4,7 +4,45 @@
 
 An AI-powered marketing assistant that transforms public website content into a coordinated digital marketing plan using **LangGraph**, **Google Gemini**, and **Streamlit**. Built as a portfolio project to demonstrate stateful LLM orchestration, website-grounded generation, prompt engineering, and an interactive AI application.
 
-## What it does
+## Two workflows
+
+Choose **Business Marketing** or **Instagram Creator** from the sidebar. The Instagram mode runs without a Gemini API key.
+
+### Instagram Growth Copilot
+
+- Plan seven days of Reels, carousels and Stories with hooks, visual directions and CTAs.
+- Generate Reel drafts tailored to creator language preferences; optionally refine them using a locally running Ollama model.
+- Import your own per-Reel insights CSV and compare follower conversion, share/save rates and average watch percentage where available.
+- Rank Reels by follows per 100 reached (minimum 100 reached, with the caveat that a small sample is not causal evidence).
+- Discover candidate web research links through optional DDGS search. These are not automatically verified trends or Instagram popularity metrics.
+- Download the plan, review it, and publish manually. No automatic engagement, follower purchases, messages or posting.
+
+```mermaid
+flowchart LR
+  A[Creator profile and optional CSV] --> B[Performance analysis]
+  B --> C[Growth recommendations]
+  C --> D[Seven-day calendar]
+  D --> E[Reel drafts]
+  E --> F[Human review]
+```
+
+**Free CLI trial (standard library only):**
+
+```bash
+python creator_agent.py --handle @creator --niche "AI education" --language "Lebanese Arabic with English technical terms"
+python -m unittest test_creator_agent -v
+```
+
+To use real account data, export or enter the Reel insights you have access to in the provided CSV template:
+
+```csv
+title,date,topic,reach,views,likes,comments,shares,saves,follows,avg_watch_seconds,duration_seconds
+Example Reel,2026-12-01,AI agents,500,650,24,3,8,12,5,15,25
+```
+
+The row above is **synthetic**; replace it with your real insights. Leave unavailable metrics blank. The app does not authenticate to Meta, require social media credentials, or claim to know your live account data. Web research uses an optional external search provider; local script refinement requires Ollama and a downloaded model. Review factual claims and publish only with your own approval.
+
+## What it does (Business Marketing)
 
 Enter a brand website URL and generate seven connected marketing deliverables:
 
@@ -72,7 +110,7 @@ On Windows, use `.venv\\Scripts\\activate` instead.
 ### 2. Install the application dependencies
 
 ```bash
-python -m pip install streamlit langgraph langchain-google-genai requests beautifulsoup4 python-dotenv
+python -m pip install streamlit langgraph langchain-google-genai requests beautifulsoup4 python-dotenv ddgs
 ```
 
 The existing `requirements.txt` is an environment snapshot containing machine-specific Conda paths. The minimal installation above avoids those paths.
@@ -93,7 +131,7 @@ Never commit your real API key. The current source configures `gemini-3.6-flash`
 streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit, enter a public brand website URL, and select **Generate Marketing Campaign**. Review the seven result tabs.
+Open the local URL printed by Streamlit. Select Business Marketing, enter a public brand website URL and select **Generate Marketing Campaign**, or select Instagram Creator to create an editorial plan without a Gemini key.
 
 ## Project structure
 
@@ -101,6 +139,9 @@ Open the local URL printed by Streamlit, enter a public brand website URL, and s
 marketing-ai-agent/
 ├── app.py             # Streamlit interface and results tabs
 ├── agent.py           # Typed state, Gemini prompts and LangGraph workflow
+├── creator_agent.py   # Creator strategy, analytics, research and planning
+├── creator_ui.py      # Instagram Creator interface
+├── test_creator_agent.py # Offline regression tests
 ├── requirements.txt   # Original environment snapshot
 ├── .gitignore         # Excludes local secrets and virtual environments
 └── README.md
