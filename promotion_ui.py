@@ -55,3 +55,6 @@ def show_promotion(account, audience, store):
                     else:
                         store.save_lead(account, lead["url"], lead["title"])
                         st.success("Saved to the collaboration queue.")
+
+    from distribution_ui import show_distribution
+    show_distribution(account, plan["post_url"], topic, target)

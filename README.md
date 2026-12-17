@@ -14,6 +14,7 @@ Choose **Business Marketing**, **Instagram Creator**, or **Instagram Growth** fr
 - Review candidate links, save relevant opportunities, and track manual collaboration stages from review through completion.
 - Create individual collaboration drafts in English or Lebanese Arabic based on a detail you personally verified and a mutually useful proposal. Nothing is sent automatically.
 - Record actual follower snapshots and view net change, without assuming any one action caused growth.
+- Prepare a content distribution pack from an existing Reel: LinkedIn post and share composer, Pinterest Pin title/description and destination link, community draft, and Instagram caption with relevant keywords. Review before posting; no social publishing API or search ranking guarantees.
 - Promote existing content using an existing Reel or post link, Story and community-sharing drafts, an optional creator shoutout request and relevant public profile search leads. No new video or ad spend is required; sharing is manual and free shoutouts are not guaranteed.
 - Export a private local log. SQLite stores data under `~/.marketing-ai-agent/growth.sqlite3`; no paid LLM API or cloud database is required. Use locally, not on an unauthenticated shared deployment.
 
@@ -164,6 +165,9 @@ marketing-ai-agent/
 ├── growth_ui.py       # Discovery, collaboration queue and follower tracker
 ├── promotion_agent.py # Existing-content promotion campaign and discovery
 ├── promotion_ui.py    # Existing-content promotion panel
+├── distribution_agent.py # Cross-platform drafts for existing Reels
+├── distribution_ui.py # Review and share/export panel
+├── test_distribution_agent.py # Distribution validation
 ├── test_promotion_agent.py # Offline promotion tests
 ├── test_growth_agent.py # Offline growth workflow tests
 ├── test_creator_agent.py # Offline regression tests
