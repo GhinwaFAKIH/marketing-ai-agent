@@ -21,7 +21,10 @@ def show_growth():
         return
     store = GrowthStore()
     scope = (account, niche, audience)
-    find, outreach, tracker = st.tabs(["Discover opportunities", "Collaboration queue", "Follower tracker"])
+    find, promote, outreach, tracker = st.tabs(["Discover opportunities", "Promote existing content", "Collaboration queue", "Follower tracker"])
+    with promote:
+        from promotion_ui import show_promotion
+        show_promotion(account, audience, store)
     with find:
         if st.button("Find relevant creators and Reels", type="primary"):
             try:
