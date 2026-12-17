@@ -4,9 +4,27 @@
 
 An AI-powered marketing assistant that transforms public website content into a coordinated digital marketing plan using **LangGraph**, **Google Gemini**, and **Streamlit**. Built as a portfolio project to demonstrate stateful LLM orchestration, website-grounded generation, prompt engineering, and an interactive AI application.
 
-## Two workflows
+## Three workflows
 
-Choose **Business Marketing** or **Instagram Creator** from the sidebar. The Instagram mode runs without a Gemini API key.
+Choose **Business Marketing**, **Instagram Creator**, or **Instagram Growth** from the sidebar. Both Instagram modes run without a Gemini API key.
+
+### Instagram Growth: discovery and outreach workspace
+
+- Search public web indexes for relevant Instagram profiles and Reels using DDGS. Results are unverified leads: topic-word matches are not popularity measurements. No account scraping or platform login.
+- Review candidate links, save relevant opportunities, and track manual collaboration stages from review through completion.
+- Create individual collaboration drafts in English or Lebanese Arabic based on a detail you personally verified and a mutually useful proposal. Nothing is sent automatically.
+- Record actual follower snapshots and view net change, without assuming any one action caused growth.
+- Export a private local log. SQLite stores data under `~/.marketing-ai-agent/growth.sqlite3`; no paid LLM API or cloud database is required. Use locally, not on an unauthenticated shared deployment.
+
+For discovery, install `ddgs` and use the **Instagram Growth** mode or run:
+
+```bash
+python growth_agent.py --handle @creator --niche "AI education and AI agents" --audience "AI beginners and tech creators"
+python -m unittest test_growth_agent -v
+```
+
+Web search may miss accounts or return no results. You can also add public Instagram URLs manually. This tool does not deliver followers, automate likes/follows/messages, buy followers, or guarantee growth.
+
 
 ### Instagram Growth Copilot
 
@@ -141,6 +159,9 @@ marketing-ai-agent/
 ├── agent.py           # Typed state, Gemini prompts and LangGraph workflow
 ├── creator_agent.py   # Creator strategy, analytics, research and planning
 ├── creator_ui.py      # Instagram Creator interface
+├── growth_agent.py    # Public discovery, individual drafts, local SQLite tracking
+├── growth_ui.py       # Discovery, collaboration queue and follower tracker
+├── test_growth_agent.py # Offline growth workflow tests
 ├── test_creator_agent.py # Offline regression tests
 ├── requirements.txt   # Original environment snapshot
 ├── .gitignore         # Excludes local secrets and virtual environments
@@ -164,3 +185,4 @@ A small e-commerce brand can submit its public homepage to obtain a draft audien
 **Ginwa Fakih, PhD in Computer Science** — AI agents, generative AI, knowledge graphs and semantic technologies.
 
 [GitHub profile](https://github.com/GhinwaFAKIH)
+

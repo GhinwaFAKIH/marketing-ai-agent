@@ -13,9 +13,12 @@ st.set_page_config(
 
 st.title("Marketing AI Agent")
 
-mode = st.sidebar.radio("Choose a workflow", ["Business Marketing", "Instagram Creator"])
+mode = st.sidebar.radio("Choose a workflow", ["Business Marketing", "Instagram Creator", "Instagram Growth"])
 
-if mode == "Instagram Creator":
+if mode == "Instagram Growth":
+    from growth_ui import show_growth
+    show_growth()
+elif mode == "Instagram Creator":
     from creator_ui import show_creator
     show_creator()
 else:
@@ -76,3 +79,4 @@ else:
 
         with tab7:
             st.markdown(result["final_campaign"])
+
